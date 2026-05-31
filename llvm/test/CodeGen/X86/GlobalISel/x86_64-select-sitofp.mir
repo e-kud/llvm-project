@@ -65,8 +65,8 @@ body:             |
     ; CHECK-NEXT: [[CVTSI2SSrr:%[0-9]+]]:fr32 = nofpexcept CVTSI2SSrr [[COPY]], implicit $mxcsr
     ; CHECK-NEXT: $xmm0 = COPY [[CVTSI2SSrr]]
     ; CHECK-NEXT: RET 0, implicit $xmm0
-    %0:gpr(s32) = COPY $edi
-    %1:vecr(f32) = G_SITOFP %0(s32)
+    %0:gpr(i32) = COPY $edi
+    %1:vecr(f32) = G_SITOFP %0(i32)
     $xmm0 = COPY %1(f32)
     RET 0, implicit $xmm0
 
@@ -92,8 +92,8 @@ body:             |
     ; CHECK-NEXT: [[CVTSI642SSrr:%[0-9]+]]:fr32 = nofpexcept CVTSI642SSrr [[COPY]], implicit $mxcsr
     ; CHECK-NEXT: $xmm0 = COPY [[CVTSI642SSrr]]
     ; CHECK-NEXT: RET 0, implicit $xmm0
-    %0:gpr(s64) = COPY $rdi
-    %1:vecr(f32) = G_SITOFP %0(s64)
+    %0:gpr(i64) = COPY $rdi
+    %1:vecr(f32) = G_SITOFP %0(i64)
     $xmm0 = COPY %1(f32)
     RET 0, implicit $xmm0
 
@@ -119,8 +119,8 @@ body:             |
     ; CHECK-NEXT: [[CVTSI2SDrr:%[0-9]+]]:fr64 = CVTSI2SDrr [[COPY]]
     ; CHECK-NEXT: $xmm0 = COPY [[CVTSI2SDrr]]
     ; CHECK-NEXT: RET 0, implicit $xmm0
-    %0:gpr(s32) = COPY $edi
-    %1:vecr(f64) = G_SITOFP %0(s32)
+    %0:gpr(i32) = COPY $edi
+    %1:vecr(f64) = G_SITOFP %0(i32)
     $xmm0 = COPY %1(f64)
     RET 0, implicit $xmm0
 
@@ -146,8 +146,8 @@ body:             |
     ; CHECK-NEXT: [[CVTSI642SDrr:%[0-9]+]]:fr64 = nofpexcept CVTSI642SDrr [[COPY]], implicit $mxcsr
     ; CHECK-NEXT: $xmm0 = COPY [[CVTSI642SDrr]]
     ; CHECK-NEXT: RET 0, implicit $xmm0
-    %0:gpr(s64) = COPY $rdi
-    %1:vecr(f64) = G_SITOFP %0(s64)
+    %0:gpr(i64) = COPY $rdi
+    %1:vecr(f64) = G_SITOFP %0(i64)
     $xmm0 = COPY %1(f64)
     RET 0, implicit $xmm0
 
