@@ -23,12 +23,10 @@ define double @test_ui64_to_double(i64 %x) {
 ; GISEL-X64-NEXT:    movl $4294967295, %edx # imm = 0xFFFFFFFF
 ; GISEL-X64-NEXT:    andq %rdi, %rdx
 ; GISEL-X64-NEXT:    orq %rax, %rdx
-; GISEL-X64-NEXT:    movq %rdx, -{{[0-9]+}}(%rsp)
-; GISEL-X64-NEXT:    movsd {{.*#+}} xmm2 = mem[0],zero
+; GISEL-X64-NEXT:    movq %rdx, %xmm2
 ; GISEL-X64-NEXT:    shrq $32, %rdi
 ; GISEL-X64-NEXT:    orq %rcx, %rdi
-; GISEL-X64-NEXT:    movq %rdi, -{{[0-9]+}}(%rsp)
-; GISEL-X64-NEXT:    movsd {{.*#+}} xmm0 = mem[0],zero
+; GISEL-X64-NEXT:    movq %rdi, %xmm0
 ; GISEL-X64-NEXT:    subsd %xmm1, %xmm0
 ; GISEL-X64-NEXT:    addsd %xmm2, %xmm0
 ; GISEL-X64-NEXT:    retq
