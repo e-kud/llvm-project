@@ -168,8 +168,8 @@ X86GenRegisterBankInfo::getPartialMappingIdx(const MachineInstr &MI,
   } else if (Ty.isScalar()) {
     switch (Ty.getSizeInBits()) {
     case 16:
-      assert(HasSSE1 && "Unsupported register size.");
-      return PMI_FP16;
+      // Without SSE2 f16 has no register class and is treated as i16.
+      return HasSSE2 ? PMI_FP16 : PMI_GPR16;
     case 32:
       return HasSSE1 ? PMI_FP32 : PMI_PSR32;
     case 64:

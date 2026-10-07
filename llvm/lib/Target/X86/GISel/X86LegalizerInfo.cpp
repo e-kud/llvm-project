@@ -603,7 +603,8 @@ X86LegalizerInfo::X86LegalizerInfo(const X86Subtarget &STI,
                          {v8s64, v4s64}});
 
   getActionDefinitionsBuilder(G_BITCAST)
-      .legalFor(HasSSE1, {{i32, f32}, {f32, i32}, {i16, f16}, {f16, i16}})
+      .legalFor({{i16, f16}, {f16, i16}})
+      .legalFor(HasSSE1, {{i32, f32}, {f32, i32}})
       .legalFor(HasSSE2 && Is64Bit, {{i64, f64}, {f64, i64}})
       .customFor(UseX87, {{s32, s32}, {s64, s64}});
 
